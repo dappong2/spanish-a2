@@ -53,6 +53,54 @@
   .fchip.active{background:var(--ink); border-color:var(--ink); color:#fff; font-weight:600;}
   .fchip .cnt{font-size:11px; opacity:.6; margin-left:4px;}
 
+  /* ---------- 오늘의 5문장 (Day 할당량) ---------- */
+  .day-card{
+    background:linear-gradient(165deg,#fff8f2,#ffffff 60%);
+    border:1px solid #f1ddcd; border-radius:20px; padding:14px 16px 13px;
+    box-shadow:var(--shadow); margin-bottom:12px;
+  }
+  .day-card.done{background:linear-gradient(165deg,#eefaf4,#ffffff 60%); border-color:#bfe0d5;}
+  .day-top{display:flex; align-items:center; gap:8px;}
+  .day-pill{
+    font-size:13px; font-weight:800; color:#fff; background:var(--accent);
+    border-radius:99px; padding:5px 11px; letter-spacing:-.01em; white-space:nowrap;
+  }
+  .day-card.done .day-pill{background:var(--green);}
+  .day-count{margin-left:auto; font-size:12.5px; color:var(--ink2); font-variant-numeric:tabular-nums; white-space:nowrap;}
+  .day-kicker{font-size:12px; color:var(--ink3); white-space:nowrap;}
+  .day-count b{color:var(--accent); font-size:14.5px;}
+  .day-card.done .day-count b{color:var(--green);}
+  .day-theme{font-size:13px; color:#7c2d12; font-weight:600; margin:7px 0 0; word-break:keep-all; line-height:1.4;}
+  .day-card.done .day-theme{color:#14513d;}
+  .day-bar{height:6px; background:#eae3d8; border-radius:99px; overflow:hidden; margin:9px 0 10px;}
+  .day-bar > i{display:block; height:100%; width:0%; border-radius:99px; background:linear-gradient(90deg,#e88b5f,#d9542b); transition:width .35s ease;}
+  .day-card.done .day-bar > i{background:linear-gradient(90deg,#5fb894,#1f7a5c);}
+  .day-row{display:flex; align-items:center; gap:8px;}
+  .day-sel{
+    flex:1 1 auto; min-width:0; font-size:14px; font-family:inherit; color:var(--ink);
+    background:#fff; border:1px solid var(--line); border-radius:12px; padding:9px 10px; min-height:40px;
+  }
+  .day-nav{display:flex; gap:6px; flex:none;}
+  .day-nav button{
+    width:40px; height:40px; border-radius:12px; background:#fff; border:1px solid var(--line);
+    font-size:16px; color:var(--ink2); display:flex; align-items:center; justify-content:center;
+  }
+  .day-nav button:disabled{opacity:.4;}
+  .day-note{margin-top:9px; font-size:12.5px; line-height:1.5; color:var(--ink2); word-break:keep-all;}
+  .day-note .fire{color:#b45309; font-weight:700; white-space:nowrap;}
+  .day-badges{display:flex; gap:6px; flex-wrap:wrap; margin-top:8px;}
+  .day-badges:empty{display:none;}
+  .day-badge{
+    font-size:11.5px; background:var(--green-soft); color:var(--green); border:1px solid #bfe0d5;
+    border-radius:99px; padding:3px 9px; font-weight:700; white-space:nowrap;
+  }
+  .day-badge.now{background:var(--accent-soft); color:#9a3412; border-color:#f4d2bd;}
+  .day-celebrate{
+    margin-top:10px; background:var(--green-soft); border:1px solid #bfe0d5; color:#14513d;
+    border-radius:14px; padding:10px 12px; font-size:13.5px; font-weight:700; line-height:1.45; word-break:keep-all;
+  }
+  .day-celebrate small{display:block; font-weight:600; font-size:12px; color:#3f6b5b; margin-top:2px;}
+
   /* ---------- views ---------- */
   main{padding:14px 16px 8px;}
   .view{display:none;}
@@ -203,6 +251,26 @@
 <main>
   <!-- 학습 -->
   <section class="view active" id="view-study">
+    <article class="day-card" id="dayCard">
+      <div class="day-top">
+        <span class="day-pill" id="dayPill">📅 Day 1</span>
+        <span class="day-kicker">오늘의 5문장</span>
+        <span class="day-count"><b id="dayDone">0</b> / <span id="dayTotal">5</span> 완료</span>
+      </div>
+      <p class="day-theme" id="dayTheme">—</p>
+      <div class="day-bar"><i id="dayBar"></i></div>
+      <div class="day-row">
+        <select class="day-sel" id="daySelect" aria-label="Day 선택"></select>
+        <div class="day-nav">
+          <button data-act="day-prev" id="dayPrev" aria-label="이전 Day">←</button>
+          <button data-act="day-next" id="dayNext" aria-label="다음 Day">→</button>
+        </div>
+      </div>
+      <p class="day-note" id="dayNote"></p>
+      <div class="day-badges" id="dayBadges"></div>
+      <div class="day-celebrate" id="dayCelebrate" style="display:none"></div>
+    </article>
+
     <article class="card" id="studyCard">
       <div class="card-top">
         <span class="topic-tag" id="topicTag">—</span>
@@ -835,11 +903,97 @@ TOPICS.forEach(function(t){
   });
 });
 
-var state = { filter: "all", idx: 0, showKo: false, view: "study", rate: 0.95 };
+var state = { filter: "day", day: 1, idx: 0, showKo: false, view: "study", rate: 0.95 };
 
 var progress = loadJSON(LS_PROGRESS, {});
 var mine = loadJSON(LS_MINE, []);
 if (!Array.isArray(mine)) mine = [];
+
+/* ============================================================
+   오늘의 5문장 — Day 1 ~ Day 12 (59문장을 5문장씩, 마지막 날 4문장)
+   같은 상황·대화 흐름이 이어지는 문장끼리 묶었습니다:
+   안부·소식 → 옷가게 → 식당 → 학교·약속 → 행정 → 뼈대 복습
+   ============================================================ */
+var LS_DAYS = "esA2.days.v1";      /* { "1": "2026-12-01", ... } 완료한 Day 기록 */
+var LS_CUR_DAY = "esA2.day.v1";    /* 지금 보고 있는 Day */
+var DAY_SIZE = 5;
+
+var DAY_THEMES = [
+  "친구와 안부·소식 전하기",
+  "소식 마무리 · 옷가게 들어가 사이즈 묻기",
+  "옷가게에서 피팅·세일·사이즈",
+  "계산하고 영수증 챙겨 식당 예약까지",
+  "식당에서 알레르기·메뉴·포장·계산",
+  "식사 마무리하고 아이 학교 픽업",
+  "학교 상담하고 약속 잡기",
+  "약속 미루고 변경하며 양해 구하기",
+  "만날 장소 정하고 생활 행정 창구로",
+  "택배·병원·서류 행정",
+  "헷갈리는 뼈대 ① 과거·현재완료·간접목적격",
+  "헷갈리는 뼈대 ② 경험·계획·기간"
+];
+
+var DAYS = [];
+(function buildDays(){
+  for (var i = 0; i < ALL.length; i += DAY_SIZE){
+    DAYS.push(ALL.slice(i, i + DAY_SIZE));
+  }
+})();
+
+var dayRecords = loadJSON(LS_DAYS, {});
+if (!dayRecords || typeof dayRecords !== "object" || Array.isArray(dayRecords)) dayRecords = {};
+
+function daySentences(n){ return DAYS[n - 1] || []; }
+function dayTheme(n){ return DAY_THEMES[n - 1] || ""; }
+function dayStat(n){
+  var list = daySentences(n);
+  var done = list.filter(function(s){ return progress[s.id] === "done"; }).length;
+  return { total: list.length, done: done, complete: list.length > 0 && done === list.length };
+}
+function firstOpenDay(){
+  for (var i = 1; i <= DAYS.length; i++){
+    if (!dayStat(i).complete) return i;
+  }
+  return DAYS.length || 1;
+}
+function todayStr(){
+  var d = new Date();
+  var p = function(v){ return (v < 10 ? "0" : "") + v; };
+  return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
+}
+function parseDay(s){
+  var p = String(s).split("-");
+  return new Date(+p[0], (+p[1] || 1) - 1, +p[2] || 1).getTime();
+}
+function calcStreak(){
+  var dates = [];
+  for (var k in dayRecords){
+    if (Object.prototype.hasOwnProperty.call(dayRecords, k) && dayRecords[k]){
+      if (dates.indexOf(dayRecords[k]) === -1) dates.push(dayRecords[k]);
+    }
+  }
+  if (!dates.length) return 0;
+  dates.sort();
+  var DAYMS = 86400000;
+  var today = parseDay(todayStr());
+  var last = parseDay(dates[dates.length - 1]);
+  if (last > today) last = today;
+  if ((today - last) / DAYMS > 1) return 0;
+  var streak = 1;
+  for (var i = dates.length - 1; i > 0; i--){
+    if (Math.round((parseDay(dates[i]) - parseDay(dates[i - 1])) / DAYMS) === 1) streak++;
+    else break;
+  }
+  return streak;
+}
+
+var savedDay = parseInt(loadJSON(LS_CUR_DAY, 0), 10);
+var savedDayOk = (savedDay >= 1 && savedDay <= DAYS.length);
+state.day = savedDayOk ? savedDay : firstOpenDay();
+/* 어제 이전에 다 끝낸 Day를 보고 있었다면 오늘 몫(다음 미완료 Day)으로 넘겨 준다 */
+if (savedDayOk && dayStat(state.day).complete && dayRecords[String(state.day)] && dayRecords[String(state.day)] < todayStr()){
+  state.day = firstOpenDay();
+}
 
 function loadJSON(key, fallback){
   try {
@@ -1034,6 +1188,7 @@ function speak(text, rate){
    학습 화면
    ============================================================ */
 function getList(){
+  if (state.filter === "day") return daySentences(state.day).slice();
   if (state.filter === "hard") return ALL.filter(function(s){ return s.hard; });
   if (state.filter === "all") return ALL;
   return ALL.filter(function(s){ return s.topicId === state.filter; });
@@ -1041,13 +1196,112 @@ function getList(){
 
 function renderChips(){
   var box = $("#filterChips");
+  var dayList = daySentences(state.day);
+  var dayDoneCnt = dayList.filter(function(s){ return progress[s.id] === "done"; }).length;
   var html = "";
+  html += '<button class="fchip' + (state.filter === "day" ? " active" : "") + '" data-filter="day" role="tab">📅 오늘의 5문장<span class="cnt">' + dayDoneCnt + "/" + dayList.length + "</span></button>";
   html += '<button class="fchip' + (state.filter === "all" ? " active" : "") + '" data-filter="all" role="tab">전체<span class="cnt">' + ALL.length + "</span></button>";
   html += '<button class="fchip' + (state.filter === "hard" ? " active" : "") + '" data-filter="hard" role="tab">🔁 헷갈리는 문장만<span class="cnt">' + ALL.filter(function(s){ return s.hard; }).length + "</span></button>";
   TOPICS.forEach(function(t){
     html += '<button class="fchip' + (state.filter === t.id ? " active" : "") + '" data-filter="' + t.id + '" role="tab">' + t.full + "</button>";
   });
   box.innerHTML = html;
+}
+
+function setDay(n){
+  if (!DAYS.length) return;
+  n = parseInt(n, 10);
+  if (!(n >= 1)) n = 1;
+  if (n > DAYS.length) n = DAYS.length;
+  state.day = n;
+  saveJSON(LS_CUR_DAY, n);
+  state.filter = "day";
+  state.idx = 0;
+  state.showKo = false;
+  renderChips();
+  renderCard();
+  renderDay();
+  /* 조립 연습도 지금 고른 Day의 5문장을 따라가게 한다 */
+  if (quiz.started) startQuiz(getList(), 0);
+}
+
+/* Day를 채웠거나 비우면 완료 날짜 기록을 맞춘다. 이번에 새로 완료된 Day를 돌려준다. */
+function syncDayRecords(){
+  var changed = false;
+  var newly = 0;
+  for (var i = 1; i <= DAYS.length; i++){
+    var st = dayStat(i);
+    var key = String(i);
+    if (st.complete){
+      if (!dayRecords[key]){
+        dayRecords[key] = todayStr();
+        changed = true;
+        if (i === state.day) newly = i;
+      }
+    } else if (dayRecords[key]){
+      delete dayRecords[key];
+      changed = true;
+    }
+  }
+  if (changed) saveJSON(LS_DAYS, dayRecords);
+  return newly;
+}
+
+function renderDay(){
+  var card = $("#dayCard");
+  if (!card) return;
+  card.style.display = (state.filter === "day") ? "" : "none";
+  if (state.filter !== "day") return;
+
+  var n = state.day;
+  var st = dayStat(n);
+  card.classList.toggle("done", st.complete);
+
+  $("#dayPill").textContent = "📅 Day " + n;
+  $("#dayTheme").textContent = dayTheme(n);
+  $("#dayDone").textContent = st.done;
+  $("#dayTotal").textContent = st.total;
+  $("#dayBar").style.width = (st.total ? Math.round(st.done / st.total * 100) : 0) + "%";
+
+  var opts = "";
+  for (var i = 1; i <= DAYS.length; i++){
+    var s = dayStat(i);
+    opts += '<option value="' + i + '"' + (i === n ? " selected" : "") + ">Day " + i + " · " + s.done + "/" + s.total + (s.complete ? " ✓" : "") + "</option>";
+  }
+  $("#daySelect").innerHTML = opts;
+  $("#daySelect").value = String(n);
+  $("#dayPrev").disabled = n <= 1;
+  $("#dayNext").disabled = n >= DAYS.length;
+
+  var note;
+  if (st.complete){
+    note = "이 Day는 다 채웠어요. " + (n < DAYS.length ? ("다음은 Day " + (n + 1) + " 이에요.") : "마지막 Day까지 완주했어요!");
+  } else if (st.done === 0){
+    note = "이번 Day " + st.total + "문장이에요. 넘기며 '외웠어요 ✅'를 누르면 하나씩 채워져요.";
+  } else {
+    note = st.done + " / " + st.total + " 완료 · " + (st.total - st.done) + "문장 남았어요.";
+  }
+  var streak = calcStreak();
+  if (streak >= 2) note += ' <span class="fire">🔥 연속 ' + streak + '일</span>';
+  $("#dayNote").innerHTML = note;
+
+  var badges = "";
+  for (var j = 1; j <= DAYS.length; j++){
+    if (dayStat(j).complete){
+      badges += '<span class="day-badge' + (j === n ? " now" : "") + '">Day ' + j + " ✓</span>";
+    }
+  }
+  $("#dayBadges").innerHTML = badges;
+
+  var cel = $("#dayCelebrate");
+  if (st.complete){
+    cel.style.display = "";
+    cel.innerHTML = "🎉 오늘의 5문장 완료!" +
+      (dayRecords[String(n)] ? "<small>" + esc(dayRecords[String(n)]) + " 완료 기록 · 지금까지 완료한 Day " + Object.keys(dayRecords).length + "개</small>" : "");
+  } else {
+    cel.style.display = "none";
+    cel.innerHTML = "";
+  }
 }
 
 function renderProgress(){
@@ -1129,6 +1383,7 @@ function setFilter(f){
   state.showKo = false;
   renderChips();
   renderCard();
+  renderDay();
   /* 조립 연습도 지금 고른 주제를 따라가게 한다 */
   if (quiz.started) startQuiz(getList(), 0);
 }
@@ -1145,8 +1400,12 @@ function setMark(kind){
     toast(kind === "done" ? "외웠어요로 표시했어요 ✅" : "다시 볼 문장으로 표시했어요 🔁");
   }
   saveJSON(LS_PROGRESS, progress);
+  var justCompleted = syncDayRecords();
   renderProgress();
+  renderChips();
   renderCard();
+  renderDay();
+  if (justCompleted) toast("🎉 오늘의 5문장 완료! Day " + justCompleted + " 기록을 남겼어요");
 }
 
 /* ---------- 스와이프 ---------- */
@@ -1404,6 +1663,12 @@ document.addEventListener("click", function(e){
     case "mark-again":
       setMark("again");
       break;
+    case "day-prev":
+      setDay(state.day - 1);
+      break;
+    case "day-next":
+      setDay(state.day + 1);
+      break;
     case "prev":
       move(-1);
       break;
@@ -1457,8 +1722,12 @@ document.addEventListener("click", function(e){
       if (el.getAttribute("data-confirm") === "1"){
         progress = {};
         saveJSON(LS_PROGRESS, progress);
+        dayRecords = {};
+        saveJSON(LS_DAYS, dayRecords);
         renderProgress();
+        renderChips();
         renderCard();
+        renderDay();
         el.removeAttribute("data-confirm");
         el.textContent = "학습 진도 초기화";
         toast("진도를 초기화했어요");
@@ -1482,28 +1751,41 @@ document.addEventListener("keydown", function(e){
   }
 });
 
+/* Day 바로 고르기 (드롭다운) */
+document.addEventListener("change", function(e){
+  if (e.target && e.target.id === "daySelect"){
+    setDay(parseInt(e.target.value, 10));
+  }
+});
+
 /* ============================================================
    초기화
    ============================================================ */
 renderChips();
 renderProgress();
 renderCard();
+renderDay();
 renderMine();
 
 /* 테스트/디버그용 (읽기 전용 참조) */
 window.__APP = {
   TOPICS: TOPICS,
   ALL: ALL,
+  DAYS: DAYS,
   speak: speak,
   getList: getList,
   getProgress: function(){ return progress; },
   getMine: function(){ return mine; },
   getState: function(){ return state; },
   getQuiz: function(){ return quiz; },
+  getDay: function(){ return state.day; },
+  getDayStat: dayStat,
+  getDayRecords: function(){ return dayRecords; },
+  setDay: setDay,
   makeChunks: makeChunks,
   scrambledChunks: scrambledChunks,
   normText: normText,
-  version: "1.0"
+  version: "1.1"
 };
 </script>
 </body>
