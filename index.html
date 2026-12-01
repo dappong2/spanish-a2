@@ -373,7 +373,7 @@
 "use strict";
 
 /* ============================================================
-   데이터 — 7개 주제 · 59문장 (es-ES, 마드리드 실생활)
+   데이터 — 7개 주제 · 62문장 (es-ES, 마드리드 실생활)
    ============================================================ */
 var TOPICS = [
   {
@@ -866,6 +866,30 @@ var TOPICS = [
         hl: ["Tengo pensado ir"], hard: true
       },
       {
+        es: "¿Ellos te dejan?",
+        ko: "걔네가 (너한테) 허락해?",
+        pattern: "¿[사람] te dejan? — dejar + 사람",
+        tip: "허락할 때 입말 1순위는 dejar예요. dejar + 사람 + 동사원형 구조라 사람은 te/le로 받아요. 격식 자리에서는 permitir: ¿Ellos te permiten ir?",
+        words: [{w:"dejar", m:"허락하다"}, {w:"ellos", m:"그들·걔네"}, {w:"permitir", m:"허락하다 (격식)"}],
+        hl: ["te dejan"], hard: true
+      },
+      {
+        es: "¿Tú le vas a dejar?",
+        ko: "너는 (걔한테) 허락할 거야?",
+        pattern: "¿Tú le vas a + 동사원형?",
+        tip: "ir a + 동사원형은 “~할 거야”. 대명사 le는 동사 앞에 붙여요(le vas a dejar = vas a dejarle). 상대를 콕 집을 때 tú를 넣어요.",
+        words: [{w:"ir a", m:"~할 것이다"}, {w:"dejar", m:"허락하다"}, {w:"le", m:"그에게"}],
+        hl: ["le vas a dejar"], hard: true
+      },
+      {
+        es: "Yo no puedo permitirlo.",
+        ko: "나는 그건 허락 못 해.",
+        pattern: "Yo no puedo + 동사원형 + lo",
+        tip: "permitir는 격식·강조 표현이고 목적어 lo가 동사 뒤에 붙어요. 일상에서는 더 짧게 Yo no le dejo / No se lo permito라고 해요.",
+        words: [{w:"permitir", m:"허락하다"}, {w:"poder", m:"~할 수 있다"}, {w:"lo", m:"그것을"}],
+        hl: ["no puedo permitirlo"], hard: true
+      },
+      {
         es: "Llevo dos años viviendo en Madrid.",
         ko: "마드리드에서 2년째 살고 있어.",
         pattern: "Llevo + [기간] + 동사(-ando/-iendo)",
@@ -910,7 +934,7 @@ var mine = loadJSON(LS_MINE, []);
 if (!Array.isArray(mine)) mine = [];
 
 /* ============================================================
-   오늘의 5문장 — Day 1 ~ Day 12 (59문장을 5문장씩, 마지막 날 4문장)
+   오늘의 5문장 — Day 1 ~ Day 13 (62문장을 5문장씩, 마지막 날 2문장)
    같은 상황·대화 흐름이 이어지는 문장끼리 묶었습니다:
    안부·소식 → 옷가게 → 식당 → 학교·약속 → 행정 → 뼈대 복습
    ============================================================ */
@@ -930,7 +954,8 @@ var DAY_THEMES = [
   "만날 장소 정하고 생활 행정 창구로",
   "택배·병원·서류 행정",
   "헷갈리는 뼈대 ① 과거·현재완료·간접목적격",
-  "헷갈리는 뼈대 ② 경험·계획·기간"
+  "헷갈리는 뼈대 ② se lo · 계획 · 허락 표현",
+  "헷갈리는 뼈대 ③ 기간·배경 (llevo, 불완료 과거)"
 ];
 
 var DAYS = [];
