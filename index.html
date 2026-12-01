@@ -1,0 +1,1510 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<meta name="theme-color" content="#f7f4ee">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="스페인어 A2 문장">
+<title>스페인어 A2 문장 노트 · 마드리드 실생활</title>
+<style>
+  :root{
+    --bg:#f7f4ee; --card:#ffffff; --ink:#1c1917; --ink2:#57534e; --ink3:#8b8175;
+    --line:#e7e0d5; --accent:#d9542b; --accent-soft:#fdeee7;
+    --green:#1f7a5c; --green-soft:#e6f4ef; --amber:#f6e2a8;
+    --shadow:0 2px 10px rgba(60,45,30,.06), 0 10px 30px rgba(60,45,30,.05);
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{margin:0; padding:0;}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Helvetica Neue","Segoe UI",Roboto,sans-serif;
+    font-size:16px; line-height:1.55;
+    -webkit-text-size-adjust:100%;
+    overscroll-behavior-y:contain;
+    overflow-x:hidden;
+    padding-bottom:calc(84px + env(safe-area-inset-bottom));
+  }
+  button{font-family:inherit; font-size:16px; color:inherit; border:0; background:none; cursor:pointer; touch-action:manipulation;}
+  mark{background:var(--amber); color:#4a2c10; border-radius:5px; padding:0 3px; box-decoration-break:clone; -webkit-box-decoration-break:clone;}
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky; top:0; z-index:20;
+    background:rgba(247,244,238,.94); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+    padding-top:env(safe-area-inset-top);
+  }
+  .brand{display:flex; align-items:baseline; gap:8px; padding:12px 16px 6px;}
+  .brand h1{font-size:18px; margin:0; letter-spacing:-.02em;}
+  .brand .flag{font-size:17px;}
+  .brand .sub{font-size:12px; color:var(--ink3); margin-left:auto; white-space:nowrap;}
+  .progress-wrap{padding:0 16px 10px;}
+  .progress-top{display:flex; justify-content:space-between; font-size:12px; color:var(--ink2); margin-bottom:6px;}
+  .progress-top b{color:var(--accent); font-weight:700;}
+  .bar{height:7px; background:#eae3d8; border-radius:99px; overflow:hidden;}
+  .bar > i{display:block; height:100%; width:0%; border-radius:99px; background:linear-gradient(90deg,#e88b5f,#d9542b); transition:width .35s ease;}
+  .chips{display:flex; gap:8px; overflow-x:auto; padding:0 16px 12px; -webkit-overflow-scrolling:touch; scrollbar-width:none;}
+  .chips::-webkit-scrollbar{display:none;}
+  .fchip{
+    flex:0 0 auto; white-space:nowrap; font-size:14px; padding:8px 14px; border-radius:99px;
+    background:#fff; border:1px solid var(--line); color:var(--ink2); min-height:38px;
+  }
+  .fchip.active{background:var(--ink); border-color:var(--ink); color:#fff; font-weight:600;}
+  .fchip .cnt{font-size:11px; opacity:.6; margin-left:4px;}
+
+  /* ---------- views ---------- */
+  main{padding:14px 16px 8px;}
+  .view{display:none;}
+  .view.active{display:block;}
+
+  /* ---------- study card ---------- */
+  .card{
+    background:var(--card); border-radius:22px; padding:18px 18px 16px; box-shadow:var(--shadow);
+    border:1px solid rgba(231,224,213,.8);
+  }
+  .card-top{display:flex; align-items:center; gap:8px; margin-bottom:12px;}
+  .topic-tag{font-size:12px; color:var(--ink2); background:#f4efe6; border-radius:99px; padding:5px 10px;}
+  .pos{font-size:12px; color:var(--ink3); margin-left:auto; font-variant-numeric:tabular-nums;}
+  .hard-tag{font-size:11px; color:#9a3412; background:#ffedd5; border-radius:99px; padding:4px 8px;}
+  .es{font-size:22px; line-height:1.5; font-weight:600; letter-spacing:-.01em; margin:2px 0 4px; word-break:keep-all;}
+  .es mark{font-weight:700;}
+  .listen-row{display:flex; gap:8px; margin:10px 0 14px; flex-wrap:wrap;}
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:6px;
+    min-height:44px; padding:0 16px; border-radius:14px; font-size:15px; font-weight:600;
+    background:#f4efe6; color:var(--ink); border:1px solid transparent;
+  }
+  .btn:active{transform:scale(.98);}
+  .btn.primary{background:var(--accent); color:#fff; box-shadow:0 4px 14px rgba(217,84,43,.28);}
+  .btn.ghost{background:#fff; border:1px solid var(--line); color:var(--ink2); font-weight:500;}
+  .btn.small{min-height:38px; padding:0 12px; font-size:13.5px; border-radius:11px;}
+  .btn:disabled{opacity:.45;}
+  .ko-box{
+    background:#faf7f1; border:1px dashed #e2d8c9; border-radius:14px; padding:12px 14px;
+    font-size:16px; color:var(--ink); min-height:54px; display:flex; align-items:center; gap:10px;
+    width:100%; text-align:left;
+  }
+  .ko-box.hidden{justify-content:center; color:var(--ink3); font-size:14px;}
+  .ko-box.hidden .ko-text{display:none;}
+  .ko-box.hidden .hint{font-size:13.5px; color:var(--ink3);}
+  .ko-box .hint{font-size:13px; color:var(--ink3);}
+  .section{margin-top:16px;}
+  .lbl{display:block; font-size:11.5px; font-weight:700; letter-spacing:.06em; color:var(--ink3); text-transform:uppercase; margin-bottom:6px;}
+  .pattern-box{background:var(--accent-soft); border-radius:14px; padding:12px 14px; font-size:15px; color:#7c2d12; font-weight:600; word-break:keep-all;}
+  .tip-box{background:#f2f5f3; border-radius:14px; padding:12px 14px; font-size:14.5px; color:#26443a; line-height:1.55; word-break:keep-all;}
+  .words{display:flex; flex-wrap:wrap; gap:8px;}
+  .wchip{
+    display:inline-flex; flex-direction:column; align-items:flex-start; gap:1px;
+    background:#fff; border:1px solid var(--line); border-radius:12px; padding:7px 11px; min-height:44px;
+  }
+  .wchip b{font-size:14.5px; font-weight:700; color:var(--ink);}
+  .wchip span{font-size:11.5px; color:var(--ink3);}
+  .wchip:active{background:#fff7f2; border-color:#f0c4ad;}
+  .mark-row{display:flex; gap:8px; margin-top:18px;}
+  .mark-row .btn{flex:1;}
+  .btn.done{background:var(--green-soft); color:var(--green); border-color:#bfe0d5;}
+  .btn.again{background:#fff5f0; color:#b45309; border-color:#f4d2bd;}
+  .btn.done.on{background:var(--green); color:#fff; border-color:var(--green);}
+  .btn.again.on{background:#b45309; color:#fff; border-color:#b45309;}
+
+  .nav-row{display:flex; align-items:center; gap:10px; margin:14px 0 4px;}
+  .nav-row .btn{flex:1;}
+  .swipe-tip{text-align:center; font-size:11.5px; color:var(--ink3); margin:8px 0 0; word-break:keep-all;}
+
+  .empty{background:#fff; border:1px dashed var(--line); border-radius:18px; padding:28px 18px; text-align:center; color:var(--ink3); font-size:14.5px;}
+
+  /* ---------- quiz ---------- */
+  .q-head{display:flex; align-items:center; gap:8px; margin-bottom:10px;}
+  .q-head .pos{margin-left:auto;}
+  .q-ko{font-size:19px; font-weight:700; line-height:1.45; margin:0 0 10px; word-break:keep-all;}
+  .q-hint{font-size:13.5px; color:#7c2d12; background:var(--accent-soft); border-radius:12px; padding:10px 12px; word-break:keep-all;}
+  .answer{
+    min-height:74px; background:#faf7f1; border:1.5px dashed #dcd1c0; border-radius:14px;
+    padding:10px; display:flex; flex-wrap:wrap; gap:6px; align-content:flex-start; margin:14px 0 0;
+  }
+  .answer .placeholder{font-size:13px; color:var(--ink3); padding:6px 4px;}
+  .pool{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px;}
+  .tok{
+    background:#fff; border:1px solid #d8cec0; border-radius:11px; padding:9px 12px; font-size:15px; font-weight:600;
+    min-height:42px; box-shadow:0 1px 2px rgba(60,45,30,.05);
+  }
+  .tok:active{background:#fff3ea;}
+  .tok.used{color:transparent; background:#f3ede4; border-style:dashed; border-color:#ded3c2; box-shadow:none; pointer-events:none; position:relative;}
+  .tok.used::after{content:"✓"; position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:#b3a795; font-size:14px;}
+  .tok.pick{background:#1c1917; color:#fff; border-color:#1c1917;}
+  .q-actions{display:flex; gap:8px; margin-top:14px;}
+  .q-actions .btn{flex:1;}
+  .result{margin-top:14px; border-radius:14px; padding:12px 14px; font-size:15px; line-height:1.5; display:none; word-break:keep-all;}
+  .result.show{display:block;}
+  .result.ok{background:var(--green-soft); color:#14513d; border:1px solid #bfe0d5;}
+  .result.no{background:#fff5f0; color:#8a3b12; border:1px solid #f4d2bd;}
+  .result .corr{display:block; margin-top:6px; font-weight:700; font-size:16px;}
+
+  /* ---------- my sentences ---------- */
+  .form{background:#fff; border-radius:20px; padding:16px; box-shadow:var(--shadow); border:1px solid rgba(231,224,213,.8);}
+  .field{margin-bottom:12px;}
+  .field label{display:block; font-size:12px; font-weight:700; color:var(--ink3); margin-bottom:5px; letter-spacing:.04em;}
+  .field input, .field textarea{
+    width:100%; font-size:16px; font-family:inherit; color:var(--ink);
+    background:#faf7f1; border:1px solid var(--line); border-radius:12px; padding:12px 13px;
+    resize:vertical; min-height:46px; line-height:1.5;
+  }
+  .field input:focus, .field textarea:focus{outline:2px solid #f3c3ac; outline-offset:1px; background:#fff;}
+  .mine-list{margin-top:16px; display:flex; flex-direction:column; gap:10px;}
+  .mine-item{background:#fff; border-radius:16px; border:1px solid rgba(231,224,213,.9); padding:14px; box-shadow:0 1px 4px rgba(60,45,30,.04);}
+  .mine-item .es-sm{font-size:17px; font-weight:600; margin:0 0 4px; word-break:keep-all;}
+  .mine-item .ko-sm{font-size:14px; color:var(--ink2); margin:0 0 10px; word-break:keep-all;}
+  .mine-item .row{display:flex; gap:6px; flex-wrap:wrap;}
+  .mine-item .row .btn{min-height:36px; padding:0 11px; font-size:13px; border-radius:10px;}
+  .del-btn{color:#b91c1c !important;}
+  .sub-note{font-size:12.5px; color:var(--ink3); margin:10px 2px 0; line-height:1.5;}
+  .reset-zone{margin-top:22px; text-align:center;}
+  .reset-zone button{font-size:13px; color:var(--ink3); text-decoration:underline; padding:10px;}
+
+  /* ---------- bottom nav ---------- */
+  .nav{
+    position:fixed; left:0; right:0; bottom:0; z-index:30;
+    display:flex; background:rgba(255,255,255,.96); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+    border-top:1px solid var(--line);
+    padding-bottom:env(safe-area-inset-bottom);
+  }
+  .nav button{flex:1; display:flex; flex-direction:column; align-items:center; gap:2px; padding:9px 0 8px; color:var(--ink3); font-size:11px; font-weight:600;}
+  .nav button .ic{font-size:19px; line-height:1.1;}
+  .nav button.active{color:var(--accent);}
+
+  /* ---------- toast ---------- */
+  .toast{
+    position:fixed; left:50%; bottom:calc(96px + env(safe-area-inset-bottom)); transform:translateX(-50%) translateY(10px);
+    background:rgba(28,25,23,.92); color:#fff; font-size:14px; padding:10px 16px; border-radius:99px;
+    opacity:0; pointer-events:none; transition:opacity .2s, transform .2s; z-index:50; max-width:88vw; text-align:center;
+  }
+  .toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <span class="flag">🇪🇸</span>
+    <h1>스페인어 A2 문장 노트</h1>
+    <span class="sub">마드리드 실생활</span>
+  </div>
+  <div class="progress-wrap">
+    <div class="progress-top">
+      <span>외운 문장 <b id="doneCount">0</b> / <span id="totalCount">0</span></span>
+      <span id="pctText">0%</span>
+    </div>
+    <div class="bar"><i id="progressBar"></i></div>
+  </div>
+  <div class="chips" id="filterChips" role="tablist" aria-label="주제 필터"></div>
+</header>
+
+<main>
+  <!-- 학습 -->
+  <section class="view active" id="view-study">
+    <article class="card" id="studyCard">
+      <div class="card-top">
+        <span class="topic-tag" id="topicTag">—</span>
+        <span class="hard-tag" id="hardTag" style="display:none">헷갈림</span>
+        <span class="pos" id="posText">—</span>
+      </div>
+      <p class="es" id="esText">문장을 불러오는 중…</p>
+      <div class="listen-row">
+        <button class="btn primary" data-act="speak" aria-label="보통 속도로 듣기">🔊 듣기</button>
+        <button class="btn ghost" data-act="speak-slow" aria-label="천천히 듣기">🐢 천천히</button>
+        <button class="btn ghost small" data-act="speak-word-last" id="lastWordBtn" style="display:none">🔁 마지막 단어</button>
+      </div>
+      <button class="ko-box hidden" data-act="toggle-ko" id="koBox" aria-label="뜻 보기 또는 가리기">
+        <span class="ko-text" id="koText"></span>
+        <span class="hint" id="koHint">눌러서 뜻 보기</span>
+      </button>
+      <div class="section">
+        <span class="lbl">문장 뼈대</span>
+        <div class="pattern-box" id="patternText">—</div>
+      </div>
+      <div class="section">
+        <span class="lbl">한 줄 팁</span>
+        <div class="tip-box" id="tipText">—</div>
+      </div>
+      <div class="section">
+        <span class="lbl">주요 단어 · 눌러서 발음</span>
+        <div class="words" id="wordChips"></div>
+      </div>
+      <div class="mark-row">
+        <button class="btn done" data-act="mark-done" id="btnDone">외웠어요 ✅</button>
+        <button class="btn again" data-act="mark-again" id="btnAgain">다시 볼래요 🔁</button>
+      </div>
+    </article>
+
+    <div class="nav-row">
+      <button class="btn ghost" data-act="prev" id="btnPrev">← 이전</button>
+      <button class="btn ghost" data-act="next" id="btnNext">다음 →</button>
+    </div>
+    <p class="swipe-tip">카드를 좌우로 밀어도 문장이 넘어가요</p>
+  </section>
+
+  <!-- 조립 퀴즈 -->
+  <section class="view" id="view-quiz">
+    <article class="card">
+      <div class="q-head">
+        <span class="topic-tag" id="qTopic">—</span>
+        <span class="pos" id="qPos">—</span>
+      </div>
+      <p class="q-ko" id="qKo">—</p>
+      <div class="q-hint" id="qHint">—</div>
+      <div class="answer" id="qAnswer"></div>
+      <div class="pool" id="qPool"></div>
+      <div class="q-actions">
+        <button class="btn primary" data-act="q-check" id="qCheck">정답 확인</button>
+        <button class="btn ghost" data-act="q-clear" id="qClear">다시 놓기</button>
+      </div>
+      <div class="q-actions">
+        <button class="btn ghost" data-act="q-speak" id="qSpeak">🔊 듣기</button>
+        <button class="btn ghost" data-act="q-next" id="qNext">다음 문제 →</button>
+      </div>
+      <div class="result" id="qResult"></div>
+    </article>
+    <p class="swipe-tip">조각을 순서대로 눌러 문장을 만들어 보세요. 놓은 조각을 누르면 되돌아가요.</p>
+  </section>
+
+  <!-- 내 문장 -->
+  <section class="view" id="view-mine">
+    <div class="form">
+      <div class="field">
+        <label for="mEs">스페인어 문장</label>
+        <textarea id="mEs" rows="2" placeholder="예: ¿Me pones un café con leche?"></textarea>
+      </div>
+      <div class="field">
+        <label for="mKo">한국어 뜻 (선택)</label>
+        <input id="mKo" type="text" placeholder="예: 카페 콘 레체 하나 주세요">
+      </div>
+      <div class="field">
+        <label for="mTip">메모 (선택)</label>
+        <input id="mTip" type="text" placeholder="예: 학원에서 배운 표현 · 바에서 주문할 때">
+      </div>
+      <button class="btn primary" data-act="mine-add" id="mAdd" style="width:100%">저장하기</button>
+      <p class="sub-note">저장한 문장은 이 기기에만 보관되고, 발음 듣기와 조립 연습으로 바로 쓸 수 있어요.</p>
+    </div>
+    <div class="mine-list" id="mineList"></div>
+    <div class="reset-zone">
+      <button data-act="reset-progress" id="resetBtn">학습 진도 초기화</button>
+    </div>
+  </section>
+</main>
+
+<nav class="nav">
+  <button data-tab="study" class="active" id="tabStudy"><span class="ic">📚</span>문장 학습</button>
+  <button data-tab="quiz" id="tabQuiz"><span class="ic">🧩</span>문장 조립</button>
+  <button data-tab="mine" id="tabMine"><span class="ic">✏️</span>내 문장</button>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+
+/* ============================================================
+   데이터 — 7개 주제 · 59문장 (es-ES, 마드리드 실생활)
+   ============================================================ */
+var TOPICS = [
+  {
+    id: "t1", icon: "💬", name: "안부·전달·수다", full: "💬 안부·전달·수다",
+    sentences: [
+      {
+        es: "Me dijo que llegaría un poco tarde.",
+        ko: "조금 늦는다고 하더라고.",
+        pattern: "[사람] + me dijo que + [내용]",
+        tip: "decir가 과거(me dijo)가 되면 뒤 내용은 llegaría처럼 “올 거라고” 형태로 한 칸 물러나요. 전달 화법의 기본 뼈대예요.",
+        words: [{w:"decir", m:"말하다"}, {w:"llegar", m:"도착하다"}, {w:"un poco", m:"조금"}, {w:"tarde", m:"늦게"}],
+        hl: ["Me dijo que"], hard: true
+      },
+      {
+        es: "Me enteré de que Ana se ha mudado.",
+        ko: "아나가 이사했다는 걸 알게 됐어.",
+        pattern: "me enteré de que + [내용]",
+        tip: "enterarse de que는 “~라는 걸 알게 되다”. 요즘 일이면 Me he enterado de que가 더 자연스러워요.",
+        words: [{w:"enterarse", m:"알게 되다"}, {w:"mudarse", m:"이사하다"}, {w:"de que", m:"~라는 걸"}],
+        hl: ["Me enteré de que"]
+      },
+      {
+        es: "¿Qué te dijo el profesor de Jorge?",
+        ko: "호르헤 담임 선생님이 뭐라고 하셨어?",
+        pattern: "¿Qué + te dijo + [사람]?",
+        tip: "te는 “네게”. “나에게”면 ¿Qué me dijo…?처럼 me로 바뀌어요. 의문사가 앞에 오면 동사는 바로 뒤에 붙어요.",
+        words: [{w:"decir", m:"말하다"}, {w:"profesor", m:"선생님"}, {w:"qué", m:"무엇"}],
+        hl: ["te dijo"]
+      },
+      {
+        es: "¿Ya has hablado con la vecina?",
+        ko: "이웃 아주머니랑 이미 얘기했어?",
+        pattern: "¿Ya + 현재완료 + …?",
+        tip: "마드리드에서는 “오늘·이미”면 단순과거(hablaste)보다 현재완료(has hablado)를 훨씬 많이 써요.",
+        words: [{w:"hablar", m:"이야기하다"}, {w:"ya", m:"이미"}, {w:"vecina", m:"이웃 여성"}],
+        hl: ["Ya has hablado"]
+      },
+      {
+        es: "Le pregunté si venía a la cena.",
+        ko: "저녁에 오는지 물어봤어.",
+        pattern: "[사람] + le pregunté si + [내용]",
+        tip: "si는 “~인지”. ¿Vienes…? 같은 질문을 옮길 때 si를 넣고 어순은 평서문으로 돌려요.",
+        words: [{w:"preguntar", m:"묻다"}, {w:"si", m:"~인지"}, {w:"venir", m:"오다"}, {w:"cena", m:"저녁 식사"}],
+        hl: ["Le pregunté si"], hard: true
+      },
+      {
+        es: "¿Sabes si el mercado abre los domingos?",
+        ko: "시장이 일요일에 여는지 알아?",
+        pattern: "¿Sabes si + [내용]?",
+        tip: "“~인지 알아?”는 ¿Sabes si…? 하나면 끝. 모르면 “No sé si…”로 그대로 받아요.",
+        words: [{w:"saber", m:"알다"}, {w:"mercado", m:"시장"}, {w:"abrir", m:"열다"}, {w:"domingo", m:"일요일"}],
+        hl: ["Sabes si"]
+      },
+      {
+        es: "Dice que luego te llama.",
+        ko: "이따가 전화한다고 해.",
+        pattern: "Dice que + [내용]",
+        tip: "현재형 dice는 “지금 하는 말”, dijo는 “아까 한 말”. 통화 중에 자주 쓰는 짧은 전달 표현이에요.",
+        words: [{w:"decir", m:"말하다"}, {w:"luego", m:"이따가"}, {w:"llamar", m:"전화하다"}],
+        hl: ["Dice que"]
+      },
+      {
+        es: "¿Te has enterado de lo de Marta?",
+        ko: "마르타한테 있던 일 들었어?",
+        pattern: "¿Te has enterado de lo de + [사람/사건]?",
+        tip: "lo de + 사람 = “그 사람 관련 일”. 소문의 핵심만 콕 집어 물을 때 이만한 표현이 없어요.",
+        words: [{w:"enterarse de", m:"~을 알게 되다"}, {w:"lo de Marta", m:"마르타 관련 일"}, {w:"ya", m:"이미"}],
+        hl: ["Te has enterado de lo de"], hard: true
+      }
+    ]
+  },
+  {
+    id: "t2", icon: "🛍️", name: "옷 가게·쇼핑", full: "🛍️ 옷 가게·쇼핑",
+    sentences: [
+      {
+        es: "¿Tienen esta camisa en una talla más grande?",
+        ko: "이 셔츠 더 큰 사이즈 있나요?",
+        pattern: "¿Tienen [물건] en una talla más + 형용사?",
+        tip: "옷 사이즈는 talla, 신발 사이즈는 número. más grande는 명사 뒤에 붙여요.",
+        words: [{w:"talla", m:"(옷) 사이즈"}, {w:"camisa", m:"셔츠"}, {w:"grande", m:"큰"}],
+        hl: ["una talla más grande"]
+      },
+      {
+        es: "¿Dónde están los probadores?",
+        ko: "탈의실이 어디예요?",
+        pattern: "¿Dónde están + [복수 명사]?",
+        tip: "probador가 탈의실. 보통 여러 개라 복수 los probadores로 물어요.",
+        words: [{w:"probador", m:"탈의실"}, {w:"dónde", m:"어디"}, {w:"estar", m:"있다"}],
+        hl: ["los probadores"]
+      },
+      {
+        es: "¿Me lo puedo probar?",
+        ko: "이거 입어 봐도 돼요?",
+        pattern: "¿Me lo puedo + 동사원형?",
+        tip: "probarse는 “입어 보다”. me lo의 순서는 “사람 + 사물”로 고정이에요(lo me ❌).",
+        words: [{w:"probarse", m:"입어 보다"}, {w:"poder", m:"~해도 되다"}, {w:"me lo", m:"그걸 나에게"}],
+        hl: ["Me lo puedo probar"]
+      },
+      {
+        es: "Quería cambiar esto que compré ayer.",
+        ko: "어제 산 이거 교환하고 싶은데요.",
+        pattern: "Quería + 동사원형 + esto que + [과거]",
+        tip: "가게에서 quería(불완료)를 쓰면 “~하고 싶은데요”라는 부드러운 요청이 돼요. quiero보다 덜 딱딱해요.",
+        words: [{w:"cambiar", m:"교환하다"}, {w:"comprar", m:"사다"}, {w:"ayer", m:"어제"}],
+        hl: ["Quería cambiar"]
+      },
+      {
+        es: "¿Se puede devolver si no me queda bien?",
+        ko: "안 맞으면 반품할 수 있나요?",
+        pattern: "¿Se puede + 동사원형 + si + [조건]?",
+        tip: "quedar bien은 “(옷이) 잘 맞다”. 반품은 devolver, 환불은 devolución이에요.",
+        words: [{w:"devolver", m:"반품하다"}, {w:"quedar bien", m:"잘 맞다"}, {w:"si", m:"~라면"}],
+        hl: ["Se puede devolver"]
+      },
+      {
+        es: "¿Está rebajado?",
+        ko: "이거 세일 중이에요?",
+        pattern: "¿Está + [상태]?",
+        tip: "스페인 세일은 rebajas. 매장에서 ¿Está en rebajas?라고도 자주 물어요.",
+        words: [{w:"rebajado", m:"할인된"}, {w:"rebajas", m:"세일 기간"}, {w:"estar", m:"(상태)이다"}],
+        hl: ["rebajado"]
+      },
+      {
+        es: "Me queda un poco estrecho. ¿Tienen una talla más?",
+        ko: "좀 끼는데요. 한 사이즈 더 있나요?",
+        pattern: "Me queda un poco + 형용사",
+        tip: "estrecho는 끼는, ancho는 헐렁한. 신발이 조이면 Me aprietan이라고 해요.",
+        words: [{w:"estrecho", m:"(옷이) 끼는"}, {w:"quedar", m:"맞다"}, {w:"talla", m:"사이즈"}],
+        hl: ["Me queda un poco estrecho"]
+      },
+      {
+        es: "¿Puedo pagar con tarjeta?",
+        ko: "카드로 계산할 수 있어요?",
+        pattern: "¿Puedo pagar con + [수단]?",
+        tip: "스페인은 거의 다 카드가 되고, 접촉 결제는 ¿Puedo pagar sin contacto?라고 해요.",
+        words: [{w:"pagar", m:"계산하다"}, {w:"tarjeta", m:"카드"}, {w:"poder", m:"~할 수 있다"}],
+        hl: ["pagar con tarjeta"]
+      },
+      {
+        es: "¿Me da el ticket, por favor?",
+        ko: "영수증 주시겠어요?",
+        pattern: "¿Me da + [물건], por favor?",
+        tip: "스페인은 영수증을 ticket(혹은 recibo)이라고 해요. 교환·반품할 때 꼭 필요하니 챙기세요.",
+        words: [{w:"ticket", m:"영수증"}, {w:"dar", m:"주다"}, {w:"por favor", m:"부탁합니다"}],
+        hl: ["Me da el ticket"]
+      }
+    ]
+  },
+  {
+    id: "t3", icon: "🍽️", name: "식당·카페", full: "🍽️ 식당·카페",
+    sentences: [
+      {
+        es: "Había reservado una mesa a nombre de Kim.",
+        ko: "김 이름으로 예약해 두었는데요.",
+        pattern: "Había reservado + [명사] + a nombre de + [이름]",
+        tip: "예약은 he reservado나 había reservado. a nombre de는 “~이름으로”예요.",
+        words: [{w:"reservar", m:"예약하다"}, {w:"mesa", m:"테이블"}, {w:"a nombre de", m:"~이름으로"}],
+        hl: ["Había reservado"], hard: true
+      },
+      {
+        es: "¿Nos puede traer un poco más de pan?",
+        ko: "빵 좀 더 주실 수 있어요?",
+        pattern: "¿(Nos) puede traer + [양] + de + [음식]?",
+        tip: "정중한 요청은 ¿Nos puede traer…?. 편하게는 ¿Me trae…? 하나로 충분해요.",
+        words: [{w:"traer", m:"가져다주다"}, {w:"pan", m:"빵"}, {w:"un poco más", m:"조금 더"}],
+        hl: ["Nos puede traer"]
+      },
+      {
+        es: "Lo pedimos para compartir entre los dos.",
+        ko: "둘이 나눠 먹으려고 주문할게요.",
+        pattern: "para + 동사원형 = ~하기 위해",
+        tip: "para compartir는 메뉴판에서도 자주 보여요. “함께 나눠 먹을 거예요”는 Para compartir, por favor.",
+        words: [{w:"compartir", m:"나누다"}, {w:"entre", m:"~사이에"}, {w:"pedir", m:"주문하다"}],
+        hl: ["para compartir"]
+      },
+      {
+        es: "¿Lleva frutos secos? Soy alérgica.",
+        ko: "견과류 들어가나요? 알레르기가 있어서요.",
+        pattern: "¿Lleva + [재료]?",
+        tip: "llevar는 “(음식에) 들어 있다”. 알레르기는 Soy alérgica/alérgico, 더 분명히는 Tengo alergia a….",
+        words: [{w:"llevar", m:"들어 있다"}, {w:"frutos secos", m:"견과류"}, {w:"alérgico", m:"알레르기가 있는"}],
+        hl: ["Lleva frutos secos"], hard: true
+      },
+      {
+        es: "¿Tienen algo sin gluten?",
+        ko: "글루텐 없는 메뉴 있나요?",
+        pattern: "¿Tienen algo sin + [재료]?",
+        tip: "sin은 “~없이”. sin lactosa(유당 없이), sin carne(고기 없이)로 응용해요.",
+        words: [{w:"algo", m:"무언가"}, {w:"sin", m:"~없이"}, {w:"gluten", m:"글루텐"}],
+        hl: ["algo sin gluten"]
+      },
+      {
+        es: "La cuenta, cuando pueda, por favor.",
+        ko: "계산서는 되실 때 주세요.",
+        pattern: "La cuenta, cuando pueda, por favor",
+        tip: "스페인은 ¿Me cobra?도 흔하지만, La cuenta, cuando pueda가 계산을 재촉하지 않는 정중한 표현이에요.",
+        words: [{w:"cuenta", m:"계산서"}, {w:"cuando pueda", m:"되실 때"}, {w:"cobrar", m:"계산하다"}],
+        hl: ["La cuenta, cuando pueda"]
+      },
+      {
+        es: "¿Me pone un café con leche para llevar?",
+        ko: "카페 콘 레체 하나 포장해 주세요.",
+        pattern: "¿Me pone + [음료] + para llevar?",
+        tip: "스페인 바에서는 가볍게 ¿Me pones…?(tú)라고 하고, 격식을 갖추려면 ¿Me pone…?(usted)를 써요. 포장은 para llevar.",
+        words: [{w:"poner", m:"주다·내주다"}, {w:"café con leche", m:"카페 콘 레체"}, {w:"para llevar", m:"포장용"}],
+        hl: ["Me pone", "para llevar"]
+      },
+      {
+        es: "¿Tienen menú del día?",
+        ko: "점심 특선 메뉴 있나요?",
+        pattern: "¿Tienen + [메뉴 이름]?",
+        tip: "menú del día는 보통 2코스+음료에 12~16유로, 평일 점심에만 있어요. 메뉴판은 la carta예요.",
+        words: [{w:"menú del día", m:"점심 특선"}, {w:"carta", m:"메뉴판"}, {w:"tener", m:"있다"}],
+        hl: ["menú del día"]
+      },
+      {
+        es: "Estaba todo buenísimo, muchas gracias.",
+        ko: "다 정말 맛있었어요, 정말 감사합니다.",
+        pattern: "Estaba todo + [맛 형용사]",
+        tip: "맛은 rico/bueno. 식사가 끝난 뒤엔 과거형 Estaba buenísimo가 자연스러워요.",
+        words: [{w:"rico", m:"맛있는"}, {w:"todo", m:"모두"}, {w:"muchas gracias", m:"정말 감사합니다"}],
+        hl: ["Estaba todo buenísimo"]
+      }
+    ]
+  },
+  {
+    id: "t4", icon: "🏫", name: "아이 학교·태권도", full: "🏫 아이 학교·태권도",
+    sentences: [
+      {
+        es: "¿Cómo le fue hoy en clase?",
+        ko: "오늘 수업 어땠어요?",
+        pattern: "¿Cómo le fue + [때/장소]?",
+        tip: "le는 “그에게”. 우리말엔 없는 간접목적격이라 자주 빠뜨리니 통째로 외워 두세요.",
+        words: [{w:"ir", m:"가다 (fue)"}, {w:"clase", m:"수업"}, {w:"hoy", m:"오늘"}],
+        hl: ["le fue"], hard: true
+      },
+      {
+        es: "La profesora me comentó que está más participativo.",
+        ko: "선생님이 더 적극적으로 참여한다고 하셨어요.",
+        pattern: "[사람] me comentó que + [내용]",
+        tip: "comentar는 “이야기해 주다·언급하다”. 학교 상담에서 정말 자주 들리는 동사예요.",
+        words: [{w:"comentar", m:"이야기해 주다"}, {w:"participativo", m:"참여적인"}, {w:"profesora", m:"(여) 선생님"}],
+        hl: ["me comentó que"]
+      },
+      {
+        es: "¿A qué hora hay que recogerlo?",
+        ko: "몇 시에 데리러 가야 해요?",
+        pattern: "¿A qué hora + hay que + 동사원형?",
+        tip: "hay que는 “~해야 한다”(일반적 의무). recogerlo의 lo는 “아이를”이에요.",
+        words: [{w:"recoger", m:"데리러 가다"}, {w:"hay que", m:"~해야 한다"}, {w:"hora", m:"시간"}],
+        hl: ["hay que recogerlo"]
+      },
+      {
+        es: "Tiene que traer el uniforme de taekwondo.",
+        ko: "태권도복을 가져와야 해요.",
+        pattern: "[사람] tiene que + 동사원형",
+        tip: "특정 사람의 의무는 tener que. traer는 “가져오다”, llevar는 “가져가다”로 방향이 반대예요.",
+        words: [{w:"traer", m:"가져오다"}, {w:"uniforme", m:"유니폼"}, {w:"taekwondo", m:"태권도"}],
+        hl: ["Tiene que traer"]
+      },
+      {
+        es: "Mi hijo no pudo ir a clase porque estaba enfermo.",
+        ko: "아이가 아파서 수업에 못 갔어요.",
+        pattern: "[사람] no pudo + 동사원형 + porque + [이유]",
+        tip: "pudo는 poder의 단순과거 3인칭. 이유는 porque로 이어 붙이면 한 문장이 돼요.",
+        words: [{w:"poder", m:"~할 수 있다 (pudo)"}, {w:"enfermo", m:"아픈"}, {w:"porque", m:"왜냐하면"}],
+        hl: ["no pudo ir"]
+      },
+      {
+        es: "¿Puede mandarme un mensaje si hay algún problema?",
+        ko: "문제가 있으면 문자 주실 수 있어요?",
+        pattern: "¿Puede mandarme + [것] + si + [조건]?",
+        tip: "mandar un mensaje는 “문자 보내다”. 정중하게는 ¿Podría…?로 바꿔요.",
+        words: [{w:"mandar", m:"보내다"}, {w:"mensaje", m:"메시지"}, {w:"problema", m:"문제"}],
+        hl: ["mandarme un mensaje"]
+      },
+      {
+        es: "Le cuesta un poco hablar con los compañeros, pero está mejorando.",
+        ko: "친구들이랑 말하는 걸 좀 어려워하는데 나아지고 있어요.",
+        pattern: "[사람] le cuesta + 동사원형",
+        tip: "costar는 “어렵게 느껴지다”. 사람은 le(그에게)로 받아요. 나아지고 있다는 está mejorando.",
+        words: [{w:"costar", m:"어렵게 느껴지다"}, {w:"compañero", m:"친구·동료"}, {w:"mejorar", m:"나아지다"}],
+        hl: ["Le cuesta"], hard: true
+      },
+      {
+        es: "¿Hay que llevar algo especial mañana?",
+        ko: "내일 뭐 특별히 가져가야 하나요?",
+        pattern: "¿Hay que + 동사원형 + …?",
+        tip: "hay que는 “모두가 해야 할 일”. 학교 안내문에 꼭 나오는 표현이에요.",
+        words: [{w:"llevar", m:"가져가다"}, {w:"especial", m:"특별한"}, {w:"mañana", m:"내일"}],
+        hl: ["Hay que llevar"]
+      }
+    ]
+  },
+  {
+    id: "t5", icon: "📅", name: "약속·일정 조율", full: "📅 약속·일정 조율",
+    sentences: [
+      {
+        es: "¿Te viene bien el jueves por la tarde?",
+        ko: "목요일 오후 괜찮아?",
+        pattern: "¿Te viene bien + [때]?",
+        tip: "venir bien은 “(사람에게) 형편이 괜찮다”. 시간이 주어, 사람은 te로 받아요.",
+        words: [{w:"venir bien", m:"형편에 맞다"}, {w:"jueves", m:"목요일"}, {w:"por la tarde", m:"오후에"}],
+        hl: ["Te viene bien"]
+      },
+      {
+        es: "Al final no voy a poder ir.",
+        ko: "결국 못 갈 것 같아.",
+        pattern: "Al final + no voy a poder + 동사원형",
+        tip: "ir a + 동사원형은 “~할 것이다”(가까운 미래). al final은 “결국”이에요.",
+        words: [{w:"al final", m:"결국"}, {w:"ir a", m:"~할 것이다"}, {w:"poder", m:"~할 수 있다"}],
+        hl: ["Al final", "voy a poder"]
+      },
+      {
+        es: "Te aviso en cuanto sepa algo.",
+        ko: "알게 되는 대로 알려 줄게.",
+        pattern: "Te aviso en cuanto + [접속법 현재]",
+        tip: "en cuanto(~하자마자) 뒤에는 미래 대신 접속법 현재(sepa)를 써요. A2에서 많이 틀리는 지점!",
+        words: [{w:"avisar", m:"알리다"}, {w:"en cuanto", m:"~하자마자"}, {w:"saber", m:"알다 (sepa)"}],
+        hl: ["en cuanto sepa"], hard: true
+      },
+      {
+        es: "¿Lo dejamos para la semana que viene?",
+        ko: "다음 주로 미룰까?",
+        pattern: "¿Lo dejamos para + [때]?",
+        tip: "dejar algo para…는 “~로 미루다”. ¿Lo dejamos…?는 제안을 부드럽게 꺼내는 형태예요.",
+        words: [{w:"dejar", m:"미루다"}, {w:"la semana que viene", m:"다음 주"}, {w:"para", m:"~로"}],
+        hl: ["Lo dejamos para"]
+      },
+      {
+        es: "Me viene mal el viernes, ¿puede ser el sábado?",
+        ko: "금요일은 안 되는데 토요일은 어때?",
+        pattern: "Me viene mal + [때], ¿puede ser + [대안]?",
+        tip: "venir mal은 “안 되다”. ¿puede ser…?는 대안을 조심스럽게 꺼낼 때 써요.",
+        words: [{w:"venir mal", m:"안 되다"}, {w:"viernes", m:"금요일"}, {w:"sábado", m:"토요일"}],
+        hl: ["Me viene mal"]
+      },
+      {
+        es: "Perdona, al final no puedo. ¿Lo hacemos otro día?",
+        ko: "미안한데 결국 못 가겠어. 다른 날 할까?",
+        pattern: "Perdona + [사정] + ¿Lo hacemos otro día?",
+        tip: "거절은 “사과 + 사정 + 대안” 순서가 가장 부드러워요. otro día는 “다른 날”.",
+        words: [{w:"perdona", m:"미안해"}, {w:"al final", m:"결국"}, {w:"otro día", m:"다른 날"}],
+        hl: ["no puedo", "otro día"], hard: true
+      },
+      {
+        es: "Quedamos a las seis delante del metro.",
+        ko: "6시에 지하철 앞에서 만나자.",
+        pattern: "Quedamos a las + [시간] + [장소]",
+        tip: "quedar는 “만나기로 약속하다”. 실제로 마주치는 순간은 nos vemos예요.",
+        words: [{w:"quedar", m:"만나기로 하다"}, {w:"delante de", m:"~앞에"}, {w:"metro", m:"지하철"}],
+        hl: ["Quedamos a las seis"]
+      },
+      {
+        es: "¿Qué te parece si quedamos el miércoles?",
+        ko: "수요일에 만나는 게 어때?",
+        pattern: "¿Qué te parece si + [현재]?",
+        tip: "제안의 기본 뼈대. 대답은 Me parece bien / Me viene mal로 받아요.",
+        words: [{w:"parecer", m:"생각되다"}, {w:"quedar", m:"만나다"}, {w:"miércoles", m:"수요일"}],
+        hl: ["Qué te parece si"]
+      }
+    ]
+  },
+  {
+    id: "t6", icon: "📦", name: "택배·병원·행정", full: "📦 택배·병원·행정",
+    sentences: [
+      {
+        es: "Estoy esperando un paquete que no ha llegado.",
+        ko: "오지 않은 택배를 기다리고 있어요.",
+        pattern: "Estoy esperando + [명사] + que no + 현재완료",
+        tip: "estar + -ando는 “~하는 중”. 관계사 que로 명사를 뒤에서 꾸며 줘요.",
+        words: [{w:"esperar", m:"기다리다"}, {w:"paquete", m:"택배"}, {w:"llegar", m:"도착하다"}],
+        hl: ["Estoy esperando"]
+      },
+      {
+        es: "Quería pedir cita para el médico.",
+        ko: "병원 예약을 잡고 싶은데요.",
+        pattern: "Quería pedir cita para + [용건]",
+        tip: "pedir cita는 “예약하다”(병원·관공서). 전화 첫 문장으로 그대로 쓰면 돼요.",
+        words: [{w:"pedir cita", m:"예약하다"}, {w:"médico", m:"의사"}, {w:"querer", m:"원하다 (quería)"}],
+        hl: ["pedir cita"], hard: true
+      },
+      {
+        es: "¿Dónde tengo que firmar?",
+        ko: "어디에 서명해야 해요?",
+        pattern: "¿Dónde tengo que + 동사원형?",
+        tip: "firmar는 “서명하다”. ¿Tengo que firmar aquí?도 창구에서 자주 써요.",
+        words: [{w:"firmar", m:"서명하다"}, {w:"dónde", m:"어디"}, {w:"tener que", m:"~해야 한다"}],
+        hl: ["tengo que firmar"]
+      },
+      {
+        es: "No me funciona el móvil desde ayer.",
+        ko: "어제부터 휴대폰이 안 돼요.",
+        pattern: "[사물] no me funciona",
+        tip: "기계가 안 될 때 funcionar. “나에게”의 me를 붙여 no me funciona가 자연스러워요.",
+        words: [{w:"funcionar", m:"작동하다"}, {w:"móvil", m:"휴대폰"}, {w:"desde", m:"~부터"}],
+        hl: ["No me funciona"], hard: true
+      },
+      {
+        es: "Me duele la garganta y tengo fiebre.",
+        ko: "목이 아프고 열이 나요.",
+        pattern: "Me duele + [신체] / Me duelen + [복수]",
+        tip: "아픈 부위가 주어라서 me duele la garganta. 열은 tengo fiebre로 “가지다”를 써요.",
+        words: [{w:"doler", m:"아프다"}, {w:"garganta", m:"목"}, {w:"fiebre", m:"열"}],
+        hl: ["Me duele la garganta"]
+      },
+      {
+        es: "¿Me puede dar un justificante para el colegio?",
+        ko: "학교에 낼 확인서를 받을 수 있을까요?",
+        pattern: "¿Me puede dar + [서류] + para + [곳]?",
+        tip: "justificante는 “확인서”. 병원에서는 parte médico라고도 해요.",
+        words: [{w:"justificante", m:"확인서"}, {w:"colegio", m:"학교"}, {w:"dar", m:"주다"}],
+        hl: ["un justificante"]
+      },
+      {
+        es: "El paquete llegó a un punto de recogida.",
+        ko: "택배가 수령처에 도착했대요.",
+        pattern: "[택배] llegó a + [장소]",
+        tip: "punto de recogida는 편의점 같은 수령 거점. 문자에 listo para recoger가 오면 찾으러 가면 돼요.",
+        words: [{w:"paquete", m:"택배"}, {w:"punto de recogida", m:"수령 거점"}, {w:"llegar", m:"도착하다"}],
+        hl: ["punto de recogida"]
+      },
+      {
+        es: "¿Tengo que pedir cita o puedo ir directamente?",
+        ko: "예약해야 하나요, 아니면 바로 가도 되나요?",
+        pattern: "¿Tengo que + 동사원형 + o + 동사원형?",
+        tip: "o는 “또는”. 두 선택지를 한 문장에 넣어 두면 창구에서 훨씬 수월해요.",
+        words: [{w:"pedir cita", m:"예약하다"}, {w:"directamente", m:"바로"}, {w:"o", m:"또는"}],
+        hl: ["o puedo ir directamente"]
+      }
+    ]
+  },
+  {
+    id: "t7", icon: "🗣️", name: "헷갈리는 뼈대", full: "🗣️ 헷갈리는 A2 뼈대",
+    sentences: [
+      {
+        es: "¿Has probado el jamón de aquí?",
+        ko: "여기 햄 먹어 봤어?",
+        pattern: "¿Has + 과거분사 + …?",
+        tip: "현재완료는 “지금까지의 경험·오늘의 일”. 마드리드 사람들은 오늘 일에 현재완료를 아주 좋아해요.",
+        words: [{w:"probar", m:"먹어 보다"}, {w:"jamón", m:"햄"}, {w:"aquí", m:"여기"}],
+        hl: ["Has probado"], hard: true
+      },
+      {
+        es: "Todavía no he comido.",
+        ko: "아직 안 먹었어.",
+        pattern: "Todavía no + 현재완료",
+        tip: "todavía no는 “아직 안”. 대답은 Ya he comido(이미 먹었어)와 짝을 이뤄요.",
+        words: [{w:"todavía", m:"아직"}, {w:"comer", m:"먹다"}, {w:"ya", m:"이미"}],
+        hl: ["Todavía no he comido"], hard: true
+      },
+      {
+        es: "Ayer fui al gimnasio por la mañana.",
+        ko: "어제 아침에 헬스장에 갔어.",
+        pattern: "[끝난 과거 시간] + 단순과거",
+        tip: "ayer, el año pasado처럼 “끝난 시간”에는 단순과거(fui)만 써요. 현재완료 ❌.",
+        words: [{w:"ayer", m:"어제"}, {w:"ir", m:"가다 (fui)"}, {w:"gimnasio", m:"헬스장"}],
+        hl: ["Ayer fui"], hard: true
+      },
+      {
+        es: "Le di el libro a Marta.",
+        ko: "마르타에게 책을 줬어.",
+        pattern: "[사람] le + 동사 + [사물] + a + [사람]",
+        tip: "간접목적격 le는 “그/그녀에게”. 사람이 뒤에 또 나와도 le를 꼭 넣어요(중복형).",
+        words: [{w:"dar", m:"주다 (di)"}, {w:"libro", m:"책"}, {w:"a", m:"~에게"}],
+        hl: ["Le di"], hard: true
+      },
+      {
+        es: "Me preguntó si tenía tiempo.",
+        ko: "시간 있냐고 물었어.",
+        pattern: "me preguntó si + [과거]",
+        tip: "직접 질문 ¿Tienes tiempo? → si tenía tiempo. 시제가 한 칸 뒤로 물러나요.",
+        words: [{w:"preguntar", m:"묻다"}, {w:"tiempo", m:"시간"}, {w:"tener", m:"가지다 (tenía)"}],
+        hl: ["si tenía tiempo"], hard: true
+      },
+      {
+        es: "Se lo dije ayer.",
+        ko: "어제 그한테 그렇게 말했어.",
+        pattern: "[사람] se lo + 동사",
+        tip: "le lo는 발음이 어려워 se lo로 바뀌어요. “사람 se + 사물 lo” 순서는 절대 바뀌지 않아요.",
+        words: [{w:"decir", m:"말하다 (dije)"}, {w:"se lo", m:"그에게 그것을"}, {w:"ayer", m:"어제"}],
+        hl: ["Se lo dije"], hard: true
+      },
+      {
+        es: "Tengo pensado ir en Semana Santa.",
+        ko: "성주간에 갈 생각이야.",
+        pattern: "Tengo pensado + 동사원형",
+        tip: "tener pensado + 동사원형은 “~할 생각이다”. 계획을 말할 때 가장 많이 써요.",
+        words: [{w:"tener pensado", m:"~할 생각이다"}, {w:"ir", m:"가다"}, {w:"Semana Santa", m:"성주간"}],
+        hl: ["Tengo pensado ir"], hard: true
+      },
+      {
+        es: "Llevo dos años viviendo en Madrid.",
+        ko: "마드리드에서 2년째 살고 있어.",
+        pattern: "Llevo + [기간] + 동사(-ando/-iendo)",
+        tip: "llevo + 기간 + 현재분사는 “~한 지 ~된다”. desde hace보다 입말에서 훨씬 흔해요.",
+        words: [{w:"llevar", m:"(기간을) 보내다"}, {w:"vivir", m:"살다"}, {w:"año", m:"해·년"}],
+        hl: ["Llevo dos años"], hard: true
+      },
+      {
+        es: "Cuando era pequeña, iba todos los veranos a la playa.",
+        ko: "어렸을 때는 매년 여름 바닷가에 갔어.",
+        pattern: "Cuando era + [상태], iba + [반복 행동]",
+        tip: "배경·반복은 불완료(era, iba), 한 번의 사건은 단순과거. 이 구분이 A2의 핵심이에요.",
+        words: [{w:"cuando", m:"~할 때"}, {w:"playa", m:"바닷가"}, {w:"verano", m:"여름"}],
+        hl: ["Cuando era pequeña"], hard: true
+      }
+    ]
+  }
+];
+
+/* ============================================================
+   상태 · 저장소
+   ============================================================ */
+var LS_PROGRESS = "esA2.progress.v1";
+var LS_MINE = "esA2.mine.v1";
+
+var ALL = [];
+TOPICS.forEach(function(t){
+  t.sentences.forEach(function(s, i){
+    s.id = t.id + "-" + i;
+    s.topicId = t.id;
+    s.topicName = t.name;
+    s.topicIcon = t.icon;
+    s.hard = !!s.hard;
+    ALL.push(s);
+  });
+});
+
+var state = { filter: "all", idx: 0, showKo: false, view: "study", rate: 0.95 };
+
+var progress = loadJSON(LS_PROGRESS, {});
+var mine = loadJSON(LS_MINE, []);
+if (!Array.isArray(mine)) mine = [];
+
+function loadJSON(key, fallback){
+  try {
+    var raw = localStorage.getItem(key);
+    if (!raw) return fallback;
+    var v = JSON.parse(raw);
+    return (v === null || v === undefined) ? fallback : v;
+  } catch (e) {
+    return fallback;
+  }
+}
+function saveJSON(key, value){
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+    return true;
+  } catch (e) {
+    toast("이 브라우저에서는 저장이 막혀 있어요 (사생활 보호 모드일 수 있어요)");
+    return false;
+  }
+}
+
+/* ============================================================
+   공통 유틸
+   ============================================================ */
+function $(sel, root){ return (root || document).querySelector(sel); }
+function esc(str){
+  return String(str == null ? "" : str).replace(/[&<>"]/g, function(c){
+    return {"&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;"}[c];
+  });
+}
+function escRe(str){ return String(str).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+
+var toastTimer = null;
+function toast(msg){
+  var el = $("#toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ el.classList.remove("show"); }, 2100);
+}
+
+function renderES(s){
+  var html = esc(s.es);
+  var hls = (s.hl || []).filter(function(x){ return x && String(x).length; })
+    .map(function(x){ return esc(x); })
+    .sort(function(a, b){ return b.length - a.length; });
+  if (!hls.length) return html;
+  var re = new RegExp("(" + hls.map(escRe).join("|") + ")");
+  return html.replace(re, "<mark>$1</mark>");
+}
+
+function normText(str){
+  return String(str || "")
+    .toLowerCase()
+    .replace(/[¿?¡!.,;:…"“”«»]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+/* ---------- 문장 조각(chunk) 자동 분할 ---------- */
+var FWD = ["de","del","a","al","en","con","por","para","sin","sobre","entre","desde","hasta",
+  "el","la","los","las","un","una","unos","unas","mi","mis","tu","tus","su","sus",
+  "este","esta","estos","estas","ese","esa","lo","le","les","me","te","nos","se",
+  "muy","más","menos","todo","toda","todos","todas","algo","nada","otro","otra"];
+var BACK = ["que"];
+
+function stripEdge(tok){
+  return String(tok).toLowerCase().replace(/^[¿¡"“(«]+/, "").replace(/[)"”?.,;:!»]+$/, "");
+}
+function lastWord(chunk){ var p = chunk.split(" "); return stripEdge(p[p.length - 1]); }
+
+function makeChunks(sentence){
+  var toks = String(sentence).replace(/\s+/g, " ").trim().split(" ");
+  var out = [];
+  var i = 0;
+  while (i < toks.length){
+    var cur = toks[i];
+    i++;
+    while (i < toks.length){
+      var nxt = stripEdge(toks[i]);
+      if (BACK.indexOf(nxt) !== -1 || FWD.indexOf(lastWord(cur)) !== -1){
+        cur += " " + toks[i];
+        i++;
+      } else {
+        break;
+      }
+    }
+    out.push(cur);
+  }
+  return out;
+}
+
+function mulberry32(seed){
+  var a = seed >>> 0;
+  return function(){
+    a = (a + 0x6D2B79F5) >>> 0;
+    var t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function hashString(str){
+  var h = 2166136261;
+  for (var i = 0; i < str.length; i++){
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
+function shuffleWithSeed(arr, seed){
+  var a = arr.slice();
+  var rnd = mulberry32(seed);
+  for (var i = a.length - 1; i > 0; i--){
+    var j = Math.floor(rnd() * (i + 1));
+    var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+  }
+  return a;
+}
+function scrambledChunks(sentence){
+  var base = makeChunks(sentence);
+  if (base.length < 2) return base.slice();
+  var out = shuffleWithSeed(base, hashString(sentence));
+  var same = out.every(function(x, i){ return x === base[i]; });
+  if (same){
+    var tmp = out[0]; out[0] = out[1]; out[1] = tmp;
+  }
+  return out;
+}
+
+/* ============================================================
+   음성 (iOS Safari 대응: 클릭 핸들러 안에서 동기 실행)
+   ============================================================ */
+var cachedVoices = [];
+function refreshVoices(){
+  try {
+    var v = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
+    cachedVoices = v || [];
+  } catch (e) { cachedVoices = []; }
+}
+if (window.speechSynthesis){
+  refreshVoices();
+  if (typeof window.speechSynthesis.addEventListener === "function"){
+    window.speechSynthesis.addEventListener("voiceschanged", refreshVoices);
+  } else {
+    window.speechSynthesis.onvoiceschanged = refreshVoices;
+  }
+}
+function pickSpanishVoice(){
+  if (!cachedVoices.length) refreshVoices();
+  var es = cachedVoices.filter(function(v){ return /^es([-_]|$)/i.test(v.lang || ""); });
+  if (!es.length) return null;
+  var best = es.filter(function(v){ return /^es[-_]ES$/i.test(v.lang); });
+  if (best.length) return best[0];
+  var latin = es.filter(function(v){ return /^es[-_](MX|US|AR|CO|CL|PE|VE)/i.test(v.lang); });
+  if (latin.length) return latin[0];
+  return es[0];
+}
+function speak(text, rate){
+  var synth = window.speechSynthesis;
+  if (!synth || typeof window.SpeechSynthesisUtterance !== "function"){
+    toast("이 브라우저는 음성 읽기를 지원하지 않아요");
+    return false;
+  }
+  var clean = String(text || "").trim();
+  if (!clean) return false;
+  try {
+    synth.cancel();
+    synth.resume();
+    var u = new SpeechSynthesisUtterance(clean);
+    u.lang = "es-ES";
+    u.rate = rate || 0.95;
+    u.pitch = 1;
+    u.volume = 1;
+    var v = pickSpanishVoice();
+    if (v) u.voice = v;
+    window.__esUtter = u;   /* iOS에서 GC로 발화가 끊기지 않게 참조 유지 */
+    u.onerror = function(ev){
+      if (ev && ev.error && ev.error !== "interrupted" && ev.error !== "canceled"){
+        toast("음성 재생이 막혔어요. 무음 모드를 확인해 주세요");
+      }
+    };
+    synth.speak(u);
+    return true;
+  } catch (e) {
+    toast("음성을 재생하지 못했어요");
+    return false;
+  }
+}
+
+/* ============================================================
+   학습 화면
+   ============================================================ */
+function getList(){
+  if (state.filter === "hard") return ALL.filter(function(s){ return s.hard; });
+  if (state.filter === "all") return ALL;
+  return ALL.filter(function(s){ return s.topicId === state.filter; });
+}
+
+function renderChips(){
+  var box = $("#filterChips");
+  var html = "";
+  html += '<button class="fchip' + (state.filter === "all" ? " active" : "") + '" data-filter="all" role="tab">전체<span class="cnt">' + ALL.length + "</span></button>";
+  html += '<button class="fchip' + (state.filter === "hard" ? " active" : "") + '" data-filter="hard" role="tab">🔁 헷갈리는 문장만<span class="cnt">' + ALL.filter(function(s){ return s.hard; }).length + "</span></button>";
+  TOPICS.forEach(function(t){
+    html += '<button class="fchip' + (state.filter === t.id ? " active" : "") + '" data-filter="' + t.id + '" role="tab">' + t.full + "</button>";
+  });
+  box.innerHTML = html;
+}
+
+function renderProgress(){
+  var total = ALL.length;
+  var done = ALL.filter(function(s){ return progress[s.id] === "done"; }).length;
+  $("#doneCount").textContent = done;
+  $("#totalCount").textContent = total;
+  var pct = total ? Math.round(done / total * 100) : 0;
+  $("#pctText").textContent = pct + "%";
+  $("#progressBar").style.width = pct + "%";
+}
+
+var lastWordText = "";
+function renderCard(){
+  var list = getList();
+  if (!list.length){
+    $("#studyCard").innerHTML = '<div class="empty">이 주제에는 문장이 없어요.</div>';
+    $("#posText").textContent = "0 / 0";
+    return;
+  }
+  if (state.idx > list.length - 1) state.idx = list.length - 1;
+  if (state.idx < 0) state.idx = 0;
+  var s = list[state.idx];
+
+  $("#topicTag").textContent = s.topicIcon + " " + s.topicName;
+  $("#hardTag").style.display = s.hard ? "" : "none";
+  $("#posText").textContent = (state.idx + 1) + " / " + list.length;
+  $("#esText").innerHTML = renderES(s);
+  $("#koText").textContent = s.ko || "직접 추가한 문장";
+  $("#patternText").textContent = s.pattern || "—";
+  $("#tipText").textContent = s.tip || "직접 추가한 문장이에요. 소리 내어 세 번 읽어 보세요.";
+
+  var words = (s.words || []);
+  if (words.length){
+    $("#wordChips").innerHTML = words.map(function(w){
+      return '<button class="wchip" data-act="word" data-word="' + esc(w.w) + '" aria-label="' + esc(w.w) + " 발음 듣기" + '"><b>' + esc(w.w) + "</b><span>" + esc(w.m) + "</span></button>";
+    }).join("");
+    $("#wordChips").parentNode.style.display = "";
+  } else {
+    $("#wordChips").innerHTML = "";
+    $("#wordChips").parentNode.style.display = "none";
+  }
+
+  var st = progress[s.id];
+  $("#btnDone").classList.toggle("on", st === "done");
+  $("#btnAgain").classList.toggle("on", st === "again");
+
+  setKoVisible(state.showKo);
+  $("#btnPrev").disabled = list.length < 2;
+  $("#btnNext").disabled = list.length < 2;
+}
+
+function setKoVisible(show){
+  state.showKo = show;
+  var box = $("#koBox");
+  box.classList.toggle("hidden", !show);
+  $("#koHint").textContent = show ? "눌러서 뜻 가리기" : "눌러서 뜻 보기";
+  $("#koHint").style.display = show ? "none" : "";
+}
+
+function move(delta){
+  var list = getList();
+  if (!list.length) return;
+  var next = state.idx + delta;
+  if (next < 0 || next > list.length - 1){
+    toast(delta > 0 ? "마지막 문장이에요" : "첫 문장이에요");
+    return;
+  }
+  state.idx = next;
+  state.showKo = false;
+  renderCard();
+  var card = $("#studyCard");
+  if (card && card.scrollIntoView) card.scrollIntoView({ block: "nearest" });
+}
+
+function setFilter(f){
+  state.filter = f;
+  state.idx = 0;
+  state.showKo = false;
+  renderChips();
+  renderCard();
+  /* 조립 연습도 지금 고른 주제를 따라가게 한다 */
+  if (quiz.started) startQuiz(getList(), 0);
+}
+
+function setMark(kind){
+  var list = getList();
+  if (!list.length) return;
+  var s = list[state.idx];
+  if (progress[s.id] === kind){
+    delete progress[s.id];
+    toast("표시를 해제했어요");
+  } else {
+    progress[s.id] = kind;
+    toast(kind === "done" ? "외웠어요로 표시했어요 ✅" : "다시 볼 문장으로 표시했어요 🔁");
+  }
+  saveJSON(LS_PROGRESS, progress);
+  renderProgress();
+  renderCard();
+}
+
+/* ---------- 스와이프 ---------- */
+var touchStart = { x: 0, y: 0, t: 0, active: false };
+var SWIPE_SUPPRESS_MS = 450;   /* 스와이프 직후 따라오는 클릭이 중복 실행되지 않게 막는 시간 */
+var suppressClickUntil = 0;
+
+(function bindSwipe(){
+  var surface = $("#studyCard");
+  surface.addEventListener("touchstart", function(e){
+    if (!e.touches || e.touches.length !== 1) return;
+    touchStart.x = e.touches[0].clientX;
+    touchStart.y = e.touches[0].clientY;
+    touchStart.t = Date.now();
+    touchStart.active = true;
+  }, { passive: true });
+
+  surface.addEventListener("touchend", function(e){
+    if (!touchStart.active) return;
+    touchStart.active = false;
+    var t = (e.changedTouches && e.changedTouches[0]) ? e.changedTouches[0] : null;
+    if (!t) return;
+    var dx = t.clientX - touchStart.x;
+    var dy = t.clientY - touchStart.y;
+    var dt = Date.now() - touchStart.t;
+    if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4 && dt < 900){
+      suppressClickUntil = Date.now() + SWIPE_SUPPRESS_MS;
+      move(dx < 0 ? 1 : -1);
+    }
+  }, { passive: true });
+})();
+
+/* ============================================================
+   조립 퀴즈
+   ============================================================ */
+var quiz = { list: [], i: 0, pool: [], picks: [], solved: false, started: false };
+
+function startQuiz(list, index){
+  if (!list || !list.length){
+    quiz.list = [];
+    quiz.i = 0;
+    quiz.started = true;
+    renderQuiz();
+    return;
+  }
+  quiz.list = list.slice();
+  quiz.i = index || 0;
+  if (quiz.i > quiz.list.length - 1) quiz.i = 0;
+  quiz.started = true;
+  loadQuestion();
+}
+
+function loadQuestion(){
+  if (!quiz.list.length) return;
+  var s = quiz.list[quiz.i];
+  quiz.pool = scrambledChunks(s.es);
+  quiz.picks = [];
+  quiz.solved = false;
+  renderQuiz();
+}
+
+function quizSentence(){
+  return quiz.list[quiz.i] || null;
+}
+
+function renderQuiz(){
+  var s = quizSentence();
+  if (!s){
+    $("#qTopic").textContent = "문장 조립";
+    $("#qPos").textContent = "0 / 0";
+    $("#qKo").textContent = "연습할 문장이 없어요.";
+    $("#qHint").style.display = "none";
+    $("#qAnswer").innerHTML = '<span class="placeholder">문장 학습 탭에서 주제를 골라 주세요.</span>';
+    $("#qPool").innerHTML = "";
+    $("#qResult").className = "result";
+    $("#qResult").innerHTML = "";
+    $("#qCheck").disabled = true;
+    $("#qClear").disabled = true;
+    $("#qSpeak").disabled = true;
+    $("#qNext").disabled = true;
+    return;
+  }
+  $("#qTopic").textContent = s.topicIcon + " " + s.topicName;
+  $("#qPos").textContent = (quiz.i + 1) + " / " + quiz.list.length;
+  $("#qKo").textContent = s.ko || "뜻을 보고 문장을 만들어 보세요";
+  $("#qHint").style.display = s.pattern ? "" : "none";
+  $("#qHint").textContent = s.pattern ? ("뼈대 · " + s.pattern) : "";
+  $("#qCheck").disabled = false;
+  $("#qClear").disabled = false;
+  $("#qSpeak").disabled = false;
+  $("#qNext").disabled = quiz.list.length < 2;
+
+  /* 놓인 조각 */
+  if (!quiz.picks.length){
+    $("#qAnswer").innerHTML = '<span class="placeholder">조각을 차례로 눌러 보세요</span>';
+  } else {
+    $("#qAnswer").innerHTML = quiz.picks.map(function(pi, order){
+      return '<button class="tok pick" data-act="q-unpick" data-order="' + order + '">' + esc(quiz.pool[pi]) + "</button>";
+    }).join("");
+  }
+
+  /* 조각 통 */
+  $("#qPool").innerHTML = quiz.pool.map(function(tok, idx){
+    var used = quiz.picks.indexOf(idx) !== -1;
+    return '<button class="tok' + (used ? " used" : "") + '" data-act="q-pick" data-idx="' + idx + '"' + (used ? ' aria-hidden="true" tabindex="-1"' : "") + ">" + esc(tok) + "</button>";
+  }).join("");
+}
+
+function qPick(idx){
+  if (quiz.solved) return;
+  if (quiz.picks.indexOf(idx) !== -1) return;
+  quiz.picks.push(idx);
+  renderQuiz();
+}
+function qUnpick(order){
+  if (quiz.solved) return;
+  quiz.picks.splice(order, 1);
+  renderQuiz();
+}
+function qClear(){
+  if (quiz.solved) return;
+  quiz.picks = [];
+  $("#qResult").className = "result";
+  $("#qResult").innerHTML = "";
+  renderQuiz();
+}
+function qCheck(){
+  var s = quizSentence();
+  if (!s) return;
+  var built = quiz.picks.map(function(i){ return quiz.pool[i]; }).join(" ");
+  var ok = normText(built) === normText(s.es);
+  var res = $("#qResult");
+  if (ok){
+    quiz.solved = true;
+    res.className = "result show ok";
+    res.innerHTML = "정답이에요! 🎉<span class=\"corr\">" + esc(s.es) + "</span>";
+    speak(s.es, state.rate);
+  } else {
+    res.className = "result show no";
+    res.innerHTML = "아직이에요. 정답은 이렇게 돼요 👇<span class=\"corr\">" + esc(s.es) + "</span>";
+  }
+  renderQuiz();
+}
+function qNext(){
+  if (!quiz.list.length) return;
+  quiz.i = (quiz.i + 1) % quiz.list.length;
+  loadQuestion();
+  var card = $("#view-quiz .card");
+  if (card && card.scrollIntoView) card.scrollIntoView({ block: "nearest" });
+}
+
+/* ============================================================
+   내 문장
+   ============================================================ */
+function renderMine(){
+  var box = $("#mineList");
+  if (!mine.length){
+    box.innerHTML = '<div class="empty">아직 저장한 문장이 없어요.<br>학원이나 장보기에서 들은 문장을 적어 두면<br>발음과 조립 연습으로 바로 쓸 수 있어요.</div>';
+    return;
+  }
+  box.innerHTML = mine.map(function(m, i){
+    return '<div class="mine-item">' +
+      '<p class="es-sm">' + esc(m.es) + "</p>" +
+      (m.ko ? '<p class="ko-sm">' + esc(m.ko) + "</p>" : "") +
+      (m.tip ? '<p class="ko-sm" style="color:#8b8175">✎ ' + esc(m.tip) + "</p>" : "") +
+      '<div class="row">' +
+        '<button class="btn ghost" data-act="mine-speak" data-i="' + i + '">🔊 듣기</button>' +
+        '<button class="btn ghost" data-act="mine-slow" data-i="' + i + '">🐢 천천히</button>' +
+        '<button class="btn ghost" data-act="mine-quiz" data-i="' + i + '">🧩 조립 연습</button>' +
+        '<button class="btn ghost del-btn" data-act="mine-del" data-i="' + i + '">삭제</button>' +
+      "</div></div>";
+  }).join("");
+}
+
+function addMine(){
+  var esEl = $("#mEs"), koEl = $("#mKo"), tipEl = $("#mTip");
+  var es = (esEl.value || "").trim();
+  var ko = (koEl.value || "").trim();
+  var tip = (tipEl.value || "").trim();
+  if (!es){ toast("스페인어 문장을 먼저 적어 주세요"); esEl.focus(); return; }
+  mine.push({ es: es, ko: ko, tip: tip });
+  if (!saveJSON(LS_MINE, mine)){ mine.pop(); return; }
+  esEl.value = ""; koEl.value = ""; tipEl.value = "";
+  renderMine();
+  toast("저장했어요. 발음과 조립 연습으로 바로 쓸 수 있어요 ✏️");
+}
+
+function mineToSentence(i){
+  var m = mine[i];
+  if (!m) return null;
+  return { id: "mine-" + i, es: m.es, ko: m.ko || "", pattern: "", tip: m.tip || "", words: [], hl: [], hard: false, topicIcon: "✏️", topicName: "내 문장" };
+}
+
+/* ============================================================
+   화면 전환 · 이벤트 위임
+   ============================================================ */
+function setView(name){
+  state.view = name;
+  ["study", "quiz", "mine"].forEach(function(v){
+    $("#view-" + v).classList.toggle("active", v === name);
+  });
+  $("#tabStudy").classList.toggle("active", name === "study");
+  $("#tabQuiz").classList.toggle("active", name === "quiz");
+  $("#tabMine").classList.toggle("active", name === "mine");
+  if (name === "quiz" && !quiz.started){
+    startQuiz(getList(), 0);
+  }
+  if (name === "mine") renderMine();
+  window.scrollTo(0, 0);
+}
+
+document.addEventListener("click", function(e){
+  var tabBtn = e.target.closest ? e.target.closest("[data-tab]") : null;
+  if (tabBtn){ setView(tabBtn.getAttribute("data-tab")); return; }
+
+  var chip = e.target.closest ? e.target.closest("[data-filter]") : null;
+  if (chip){ setFilter(chip.getAttribute("data-filter")); return; }
+
+  var el = e.target.closest ? e.target.closest("[data-act]") : null;
+  if (!el) return;
+
+  /* 스와이프 직후 클릭 중복 실행 방지 */
+  if (Date.now() < suppressClickUntil && el.closest && el.closest("#studyCard")){
+    e.preventDefault();
+    e.stopPropagation();
+    return;
+  }
+
+  var act = el.getAttribute("data-act");
+  var list = getList();
+  var cur = list[state.idx];
+
+  switch (act){
+    case "toggle-ko":
+      setKoVisible(!state.showKo);
+      break;
+    case "speak":
+      if (cur) speak(cur.es, state.rate);
+      break;
+    case "speak-slow":
+      if (cur) speak(cur.es, 0.72);
+      break;
+    case "speak-word-last":
+      if (lastWordText) speak(lastWordText, 0.85);
+      break;
+    case "word":
+      var w = el.getAttribute("data-word") || "";
+      lastWordText = w;
+      $("#lastWordBtn").style.display = w ? "" : "none";
+      speak(w, 0.85);
+      break;
+    case "mark-done":
+      setMark("done");
+      break;
+    case "mark-again":
+      setMark("again");
+      break;
+    case "prev":
+      move(-1);
+      break;
+    case "next":
+      move(1);
+      break;
+    case "q-pick":
+      qPick(parseInt(el.getAttribute("data-idx"), 10));
+      break;
+    case "q-unpick":
+      qUnpick(parseInt(el.getAttribute("data-order"), 10));
+      break;
+    case "q-clear":
+      qClear();
+      break;
+    case "q-check":
+      qCheck();
+      break;
+    case "q-speak":
+      var qs = quizSentence();
+      if (qs) speak(qs.es, state.rate);
+      break;
+    case "q-next":
+      qNext();
+      break;
+    case "mine-add":
+      addMine();
+      break;
+    case "mine-speak":
+      var m1 = mine[parseInt(el.getAttribute("data-i"), 10)];
+      if (m1) speak(m1.es, state.rate);
+      break;
+    case "mine-slow":
+      var m2 = mine[parseInt(el.getAttribute("data-i"), 10)];
+      if (m2) speak(m2.es, 0.72);
+      break;
+    case "mine-quiz":
+      var s1 = mineToSentence(parseInt(el.getAttribute("data-i"), 10));
+      if (s1){ setView("quiz"); startQuiz([s1], 0); }
+      break;
+    case "mine-del":
+      var di = parseInt(el.getAttribute("data-i"), 10);
+      if (mine[di] !== undefined){
+        var removed = mine.splice(di, 1)[0];
+        saveJSON(LS_MINE, mine);
+        renderMine();
+        toast("삭제했어요. “" + String(removed.es).slice(0, 18) + (String(removed.es).length > 18 ? "…" : "") + "”");
+      }
+      break;
+    case "reset-progress":
+      if (el.getAttribute("data-confirm") === "1"){
+        progress = {};
+        saveJSON(LS_PROGRESS, progress);
+        renderProgress();
+        renderCard();
+        el.removeAttribute("data-confirm");
+        el.textContent = "학습 진도 초기화";
+        toast("진도를 초기화했어요");
+      } else {
+        el.setAttribute("data-confirm", "1");
+        el.textContent = "한 번 더 누르면 진도가 지워져요";
+        setTimeout(function(){
+          el.removeAttribute("data-confirm");
+          el.textContent = "학습 진도 초기화";
+        }, 3500);
+      }
+      break;
+  }
+});
+
+/* 입력창에서 Enter로 저장 */
+document.addEventListener("keydown", function(e){
+  if (e.key === "Enter" && (e.target.id === "mKo" || e.target.id === "mTip")){
+    e.preventDefault();
+    addMine();
+  }
+});
+
+/* ============================================================
+   초기화
+   ============================================================ */
+renderChips();
+renderProgress();
+renderCard();
+renderMine();
+
+/* 테스트/디버그용 (읽기 전용 참조) */
+window.__APP = {
+  TOPICS: TOPICS,
+  ALL: ALL,
+  speak: speak,
+  getList: getList,
+  getProgress: function(){ return progress; },
+  getMine: function(){ return mine; },
+  getState: function(){ return state; },
+  getQuiz: function(){ return quiz; },
+  makeChunks: makeChunks,
+  scrambledChunks: scrambledChunks,
+  normText: normText,
+  version: "1.0"
+};
+</script>
+</body>
+</html>
